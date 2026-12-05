@@ -1,5 +1,5 @@
-name: GitHub Actions Demo
-run-name: ${{ github.repository }}:${{ github.ref }} testing
+name: CA2 Testing
+run-name: ${{ github.repository }}:${{ github.ref-name }} testing ${{ github.sha }}
 on:
   push:
     branches:
@@ -10,6 +10,7 @@ on:
 jobs:
   testing:
     runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     steps:
       - run: echo "The job was automatically triggered by a ${{ github.event_name }} event."
