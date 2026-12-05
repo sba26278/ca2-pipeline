@@ -33,7 +33,7 @@ function currentUser(req) {
   if (!t) return null;
   try {
     return jwt.verify(t, JWT_SECRET, { algorithms: ['HS256'] });
-  } catch (e) {
+  } catch (e) { // eslint-disable-line no-unused-vars
     return null;
   }
 }
