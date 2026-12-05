@@ -26,6 +26,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - run: npm ci
-      - run: npm run build --if-present
+      - run: npm run seed --if-present
+      - run: npm start
+      - run: |
+          until curl -sf http://127.0.0.1:3000
+          do
+            sleep 1
+          done
+        timeout-minutes: 1
 #      - run: npm test #temporarily killing node tests
 
