@@ -9,6 +9,9 @@
     "start": "node server.js",
     "prepare": "husky"
   },
+  "lint-staged": {
+    "*.js": "eslint"
+  },
   "dependencies": {
     "better-sqlite3": "^11.3.0",
     "cookie-parser": "^1.4.6",
