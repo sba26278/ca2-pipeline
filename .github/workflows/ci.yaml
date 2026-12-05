@@ -16,18 +16,8 @@ jobs:
       matrix:
         node-version: [20.x, 22.x]
     permissions:
-      # To be able to push to the repo
-      contents: write
-      # To update the PR description with canary info
-      pull-requests: write
-      # For pr-check to create a status
-      statuses: write
-      # Needed to create PR statuses/checks
-      checks: write
-      # To post comments on PRs
+      contents: read
       issues: write
-      # To create NPM packages in GitHub
-      packages: write
 
     steps:
       - run: echo "The job was automatically triggered by a ${{ github.event_name }} event."
