@@ -38,6 +38,7 @@ jobs:
         uses: zaproxy/action-baseline@v0.12.0
         with:
           target: 'http://localhost:3000'
+          allow_issue_writing: false
 #      - name: njsscan
 #        uses: actions/setup-python@v7
 #        with:
