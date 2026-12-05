@@ -27,7 +27,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run seed --if-present
-      - run: npm start
+      - run: npm start &
       - run: |
           until curl -sf http://127.0.0.1:3000
           do
