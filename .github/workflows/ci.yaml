@@ -17,8 +17,6 @@ jobs:
         node-version: [20.x, 22.x]
     permissions:
       contents: read
-      issues: write
-
     steps:
       - name: "Check out repository code"
         uses: actions/checkout@v7
@@ -48,8 +46,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     permissions:
       contents: read
-      issues: write
-
+      security-events: write
     steps:
     - name: 'Checkout the code'
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -73,6 +70,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     permissions:
       contents: read
+      issues: write
     steps:
       - name: "Check out repository code"
         uses: actions/checkout@v7
@@ -102,8 +100,6 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     permissions:
       contents: read
-      issues: write
-
     steps:
       - name: "Check out repository code"
         uses: actions/checkout@v7
