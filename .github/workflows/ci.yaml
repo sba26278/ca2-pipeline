@@ -1,5 +1,5 @@
 name: CA2 Testing
-run-name: ${{ github.repository }}:${{ github.ref-name }} testing ${{ github.event.head_commit.message || github.event.pull_request.title }}
+run-name: ${{ github.repository }}:${{ github.ref-name }} testing '${{ github.event.head_commit.message || github.event.pull_request.title }}'
 on:
   push:
     branches:
@@ -39,6 +39,8 @@ jobs:
         with:
           scan-type: 'fs'
           scan-ref: '.'
+      - name: "Gitleaks"
+        uses: gitleaks/gitleaks-action@v3
 #      - run: npm run seed --if-present
 #      - run: npm start &
 #      - run: |
