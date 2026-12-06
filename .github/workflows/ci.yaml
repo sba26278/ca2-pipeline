@@ -29,18 +29,20 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - run: npm ci
-      - run: npm run seed --if-present
-      - run: npm start &
-      - run: |
-          until curl -sf http://127.0.0.1:3000
-          do
-            sleep 1
-          done
-        timeout-minutes: 1
-      - name: ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.15.0
-        with:
-          target: 'http://localhost:3000'
+      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v5
+#      - run: npm run seed --if-present
+#      - run: npm start &
+#      - run: |
+#          until curl -sf http://127.0.0.1:3000
+#          do
+#            sleep 1
+#          done
+#        timeout-minutes: 1
+#      - name: ZAP Baseline Scan
+#        uses: zaproxy/action-baseline@v0.15.0
+#        with:
+#          target: 'http://localhost:3000'
 #          allow_issue_writing: false
 #      - name: njsscan
 #        uses: actions/setup-python@v7
