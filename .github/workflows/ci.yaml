@@ -38,7 +38,7 @@ jobs:
         with:
           scan-type: 'fs'
           scan-ref: '.'
-      # - run: npm test #temporarily killing node tests
+      - run: npm test
 
   njsscan:
     runs-on: ubuntu-latest
