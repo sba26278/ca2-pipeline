@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 
 const agent = request.agent(app);
 
-describe('Log In', () => {
+describe('Log in', () => {
   it('returns status 200', async () => {
     const res = await agent.post('/login').send({
       username: "jdoe",
@@ -15,11 +15,12 @@ describe('Log In', () => {
   });
 });
 
-describe('Change to admin', () => {
+describe('Attempt change to admin', () => {
   it('returns status 200', async () => {
-    const res = await agent.post('/profile').send({
+    await agent.post('/profile').send({
       role: "admin"
     });
-    assert.equal(res.status, 302);
+    const res = await agent.get('/admin/users');
+    assert.equal(res.status, 403);
   });
 });
