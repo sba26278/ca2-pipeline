@@ -21,9 +21,9 @@ jobs:
 
     steps:
       - run: echo "The job was automatically triggered by a ${{ github.event_name }} event."
-      - name: Check out repository code
+      - name: "Check out repository code"
         uses: actions/checkout@v7
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: "Use Node.js ${{ matrix.node-version }}"
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
@@ -34,12 +34,12 @@ jobs:
         with:
           base-ref: ${{ github.event.before }}
           head-ref: ${{ github.sha }}
-      - name: Run Trivy vulnerability scanner in fs mode
+      - name: "Run Trivy vulnerability scanner in fs mode"
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
-      - name: "Gitleaks"
+      - name: "Gitleaks Scan"
         uses: gitleaks/gitleaks-action@v3
 #      - run: npm run seed --if-present
 #      - run: npm start &
