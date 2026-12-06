@@ -63,8 +63,8 @@ jobs:
       uses: actions/upload-artifact@v7
       if: always()
       with:
-        name: njsscan-json
-        path: results.html
+        name: njsscan-report
+        path: results.json
 
   codeql:
     name: Codeql Analysis - ${{ matrix.language }}
