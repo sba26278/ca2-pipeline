@@ -40,6 +40,27 @@ jobs:
           scan-ref: '.'
       - run: npm test
 
+  dependencies:
+    runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    permissions:
+      contents: read
+    steps:
+      - name: "Check out repository code"
+        uses: actions/checkout@v7
+      - run: npm audit
+      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v5
+        with:
+          base-ref: ${{ github.event.before }}
+          head-ref: ${{ github.sha }}
+      - name: "Run Trivy vulnerability scanner in fs mode"
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+
   njsscan:
     runs-on: ubuntu-latest
     # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
