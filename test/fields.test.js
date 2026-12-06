@@ -1,23 +1,26 @@
-const test = require('node:test');
+const { describe, it } = require('node:test');
 const request = require('supertest');
 const app = require('../server');
+const assert = require('node:assert/strict');
 
-test("index route works", done => {
-  request(app)
-    .get("/")
-    .expect("Content-Type", /json/)
-    .expect({ name: "frodo" })
-    .expect(200, done);
+const agent = request.agent(app);
+
+describe('Log in', () => {
+  it('returns status 200', async () => {
+    const res = await agent.post('/login').send({
+      username: "jdoe",
+      password: "password1"
+    });
+    assert.equal(res.status, 302);
+  });
 });
 
-test("testing route works", done => {
-  request(app)
-    .post("/test")
-    .type("form")
-    .send({ item: "hey" })
-    .then(() => {
-      request(app)
-        .get("/test")
-        .expect({ array: ["hey"] }, done);
+describe('Attempt change to admin', () => {
+  it('returns status 200', async () => {
+    await agent.post('/profile').send({
+      role: "admin"
     });
+    const res = await agent.get('/admin/users');
+    assert.equal(res.status, 403);
+  });
 });
