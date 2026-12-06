@@ -63,6 +63,7 @@ jobs:
         echo '```' >> $GITHUB_STEP_SUMMARY
         cat results.txt >> $GITHUB_STEP_SUMMARY
         echo '```' >> $GITHUB_STEP_SUMMARY
+      if: always()
 
   codeql:
     name: Codeql Analysis - ${{ matrix.language }}
