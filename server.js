@@ -26,6 +26,8 @@ const app = express();
 const db = new Database(path.join(__dirname, 'expenses.db'));
 const JWT_SECRET = 'meridian-dev-key';
 
+module.exports = app;
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
@@ -152,5 +154,7 @@ app.get('/debug/config', requireAdmin, (req, res) => {                          
   res.json({ jwtSecret: JWT_SECRET, db: path.join(__dirname, 'expenses.db'), node: process.version })
 });
 
-app.listen(3000, '127.0.0.1', () =>
-  console.log('Meridian Expenses (vulnerable) on http://127.0.0.1:3000'));
+if(require.main === module){
+  app.listen(3000, '127.0.0.1', () =>
+    console.log('Meridian Expenses (vulnerable) on http://127.0.0.1:3000'));
+}
