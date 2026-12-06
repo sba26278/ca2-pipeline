@@ -1,5 +1,5 @@
 name: CA2 Testing
-run-name: ${{ github.repository }}:${{ github.ref-name }} testing '${{ github.event.head_commit.message || github.event.pull_request.title }}'
+run-name: ${{ github.repository }}:${{ github.ref_name }} testing '${{ github.event.head_commit.message || github.event.pull_request.title }}'
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ on:
     branches:
       - '**'
 jobs:
-  testing:
+  tests:
     runs-on: ubuntu-latest
     # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
@@ -20,7 +20,6 @@ jobs:
       issues: write
 
     steps:
-      - run: echo "The job was automatically triggered by a ${{ github.event_name }} event."
       - name: "Check out repository code"
         uses: actions/checkout@v7
       - name: "Use Node.js ${{ matrix.node-version }}"
@@ -29,6 +28,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - run: npm ci
+      - run: npx eslint
+      - run: npm audit
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@v5
         with:
@@ -39,29 +40,79 @@ jobs:
         with:
           scan-type: 'fs'
           scan-ref: '.'
-      - name: "Gitleaks Scan"
-        uses: gitleaks/gitleaks-action@v3
-#      - run: npm run seed --if-present
-#      - run: npm start &
-#      - run: |
-#          until curl -sf http://127.0.0.1:3000
-#          do
-#            sleep 1
-#          done
-#        timeout-minutes: 1
-#      - name: ZAP Baseline Scan
-#        uses: zaproxy/action-baseline@v0.15.0
-#        with:
-#          target: 'http://localhost:3000'
-#          allow_issue_writing: false
-#      - name: njsscan
-#        uses: actions/setup-python@v7
-#        with:
-#          python-version: '3.12'
-#      - name: nodejsscan scan
-#        id: njsscan
-#        uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146 # v9
-#        with:
-#          args: '.'
-#      - run: npm test #temporarily killing node tests
+      # - run: npm test #temporarily killing node tests
 
+  SAST:
+    runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+    - name: 'Checkout the code'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: 'njsscan setup'
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: '3.12'
+    - name: 'njsscan scan'
+      id: njsscan
+      uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146 # v9
+      with:
+        args: '. --sarif --output results.sarif || true'
+    - name: 'Upload njsscan report'
+      uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
+      with:
+        sarif_file: results.sarif
+
+  DAST:
+    runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    permissions:
+      contents: read
+    steps:
+      - name: "Check out repository code"
+        uses: actions/checkout@v7
+      - name: "Use Node.js 22.x"
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run seed --if-present
+      - run: npm start &
+      - run: |
+          until curl -sf http://127.0.0.1:3000
+          do
+            sleep 1
+          done
+        timeout-minutes: 1
+      - name: ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'http://localhost:3000'
+          allow_issue_writing: false
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: "Check out repository code"
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: "Use Node.js 22.x"
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - name: "Gitleaks Scan"
+        uses: gitleaks/gitleaks-action@v3 
