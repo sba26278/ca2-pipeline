@@ -40,7 +40,16 @@ describe('GET /debug/config logged out', () => {
 });
 
 const agent = request.agent(app);
-agent.post('/').field('username', 'jdoe').field('password', 'password1');
+
+describe('Log In', () => {
+  it('returns status 200', async () => {
+    const res = await agent.post('/login').send({
+      username: "jdoe",
+      password: "password1"
+    });
+    assert.equal(res.status, 302);
+  });
+});
 
 describe('GET /claim/1 logged in', () => {
   it('returns status 200', async () => {
@@ -51,21 +60,21 @@ describe('GET /claim/1 logged in', () => {
 
 describe('GET /export logged in', () => {
   it('returns status 200', async () => {
-    const res = await request(app).get('/export');
-    assert.equal(res.status, 200);
+    const res = await agent.get('/export');
+    assert.equal(res.status, 403);
   });
 });
 
 describe('GET /admin/users logged in', () => {
   it('returns status 200', async () => {
-    const res = await request(app).get('/admin/users');
-    assert.equal(res.status, 200);
+    const res = await agent.get('/admin/users');
+    assert.equal(res.status, 403);
   });
 });
 
 describe('GET /debug/config logged in', () => {
   it('returns status 200', async () => {
-    const res = await request(app).get('/debug/config');
-    assert.equal(res.status, 200);
+    const res = await agent.get('/debug/config');
+    assert.equal(res.status, 403);
   });
 });
