@@ -31,6 +31,9 @@ jobs:
       - run: npm ci
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@v5
+        with:
+          base-ref: ${{ github.event.before }}
+          head-ref: ${{ github.sha }}
 #      - run: npm run seed --if-present
 #      - run: npm start &
 #      - run: |
