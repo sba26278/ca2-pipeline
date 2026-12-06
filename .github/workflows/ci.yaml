@@ -34,6 +34,11 @@ jobs:
         with:
           base-ref: ${{ github.event.before }}
           head-ref: ${{ github.sha }}
+      - name: Run Trivy vulnerability scanner in fs mode
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
 #      - run: npm run seed --if-present
 #      - run: npm start &
 #      - run: |
