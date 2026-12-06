@@ -40,7 +40,7 @@ jobs:
           scan-ref: '.'
       # - run: npm test #temporarily killing node tests
 
-  SAST:
+  njsscan:
     runs-on: ubuntu-latest
     # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
@@ -58,11 +58,46 @@ jobs:
       id: njsscan
       uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146 # v9
       with:
-        args: '.' # --sarif --output results.sarif || true'
-    # - name: 'Upload njsscan report'
-    #   uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
-    #   with:
-    #     sarif_file: results.sarif
+        args: '.'
+    - name: "Uploading report"
+      uses: actions/upload-artifact@v7
+      if: always()
+      with:
+        name: njsscan-report
+        path: results.html
+
+  codeql:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    permissions:
+      security-events: write
+      packages: read
+      # only required for workflows in private repositories
+      # actions: read
+      # contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - language: actions
+          build-mode: none
+        - language: javascript-typescript
+          build-mode: none
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4
+      with:
+        languages: ${{ matrix.language }}
+        build-mode: ${{ matrix.build-mode }}
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v4
+      with:
+        category: "/language:${{matrix.language}}"
 
   DAST:
     runs-on: ubuntu-latest
