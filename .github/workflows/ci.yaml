@@ -58,16 +58,16 @@ jobs:
       id: njsscan
       uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146 # v9
       with:
-        args: '. -o results.html'
+        args: '. -o results.json --json'
     - name: "Uploading report"
       uses: actions/upload-artifact@v7
       if: always()
       with:
-        name: njsscan-report
+        name: njsscan-json
         path: results.html
 
   codeql:
-    name: Analyze (${{ matrix.language }})
+    name: Codeql Analysis - ${{ matrix.language }}
     runs-on: ubuntu-latest
     # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
@@ -99,7 +99,7 @@ jobs:
       with:
         category: "/language:${{matrix.language}}"
 
-  DAST:
+  zap:
     runs-on: ubuntu-latest
     # from https://wildwolf.name/github-actions-how-to-avoid-running-the-same-workflow-multiple-times/
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
