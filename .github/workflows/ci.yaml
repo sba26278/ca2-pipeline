@@ -58,11 +58,11 @@ jobs:
       id: njsscan
       uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146 # v9
       with:
-        args: '. --sarif --output results.sarif || true'
-    - name: 'Upload njsscan report'
-      uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
-      with:
-        sarif_file: results.sarif
+        args: '.' # --sarif --output results.sarif || true'
+    # - name: 'Upload njsscan report'
+    #   uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
+    #   with:
+    #     sarif_file: results.sarif
 
   DAST:
     runs-on: ubuntu-latest
