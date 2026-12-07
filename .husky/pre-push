@@ -1,4 +1,4 @@
 npx eslint
 gitleaks git
 npm audit
-
+npm test
