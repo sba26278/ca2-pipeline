@@ -1,4 +1,4 @@
-name: CA2 Testing
+name: Scheduled Dependency Check
 run-name: ${{ github.repository }}:${{ github.ref_name }} Scheduled Daily Tests
 on:
   schedule:

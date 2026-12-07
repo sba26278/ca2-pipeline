@@ -1,4 +1,4 @@
-name: CA2 Testing
+name: Continuous Integration Testing
 run-name: ${{ github.repository }}:${{ github.ref_name }} testing '${{ github.event.head_commit.message || github.event.pull_request.title }}'
 on:
   push:
