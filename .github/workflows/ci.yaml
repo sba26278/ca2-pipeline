@@ -19,9 +19,9 @@ jobs:
       contents: read
     steps:
       - name: "Check out repository code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "Use Node.js ${{ matrix.node-version }}"
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -37,16 +37,16 @@ jobs:
       contents: read
     steps:
       - name: "Check out repository code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: npm audit --audit-level high
       - name: 'Dependency Review'
-        uses: actions/dependency-review-action@v5
+        uses: actions/dependency-review-action@789feb0d345fabae66e2f42aa6c3e49ff814c35a
         with:
           base-ref: ${{ github.event.before }}
           head-ref: ${{ github.sha }}
           fail-on-severity: high
       - name: "Run Trivy vulnerability scanner in fs mode"
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -95,14 +95,14 @@ jobs:
           build-mode: none
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
+      uses: github/codeql-action/init@7bac640ac6f64ac363059485c29a32930e1abf66
       with:
         languages: ${{ matrix.language }}
         build-mode: ${{ matrix.build-mode }}
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v4
+      uses: github/codeql-action/analyze@7bac640ac6f64ac363059485c29a32930e1abf66
       with:
         category: "/language:${{matrix.language}}"
 
@@ -115,9 +115,9 @@ jobs:
       issues: write
     steps:
       - name: "Check out repository code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "Use Node.js 22.x"
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.x'
           cache: 'npm'
@@ -131,7 +131,7 @@ jobs:
           done
         timeout-minutes: 1
       - name: ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.15.0
+        uses: zaproxy/action-baseline@fcd1e3857c12d98fd73c6b2ccd7973786bcfe656
         with:
           target: 'http://localhost:3000'
           allow_issue_writing: false
@@ -144,13 +144,13 @@ jobs:
       contents: read
     steps:
       - name: "Check out repository code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: "Use Node.js 22.x"
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.x'
           cache: 'npm'
       - name: "Gitleaks Scan"
-        uses: gitleaks/gitleaks-action@v3 
+        uses: gitleaks/gitleaks-action@bcfb9cce635345aac9996cedc19b2de8e01b894f

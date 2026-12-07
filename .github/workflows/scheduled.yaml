@@ -12,23 +12,23 @@ jobs:
       contents: write
     steps:
       - name: "Check out repository code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: npm audit --audit-level high
       - name: "Run Trivy vulnerability scanner in fs mode"
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
         with:
           scan-type: 'fs'
           scan-ref: '.'
           severity: "HIGH,CRITICAL"
       - name: "Run Trivy SBOM"
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
         with:
           scan-type: 'fs'
           format: 'github'
           output: 'dependency-results.sbom.json'
           scan-ref: '.'
       - name: Upload trivy report as a Github artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: trivy-sbom-report
           path: '${{ github.workspace }}/dependency-results.sbom.json'

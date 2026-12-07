@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const agent = request.agent(app);
 
 describe('Log in', () => {
-  it('returns status 200', async () => {
+  it('returns status 302', async () => {
     const res = await agent.post('/login').send({
       username: "jdoe",
       password: "password1"
