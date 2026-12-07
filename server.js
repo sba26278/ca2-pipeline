@@ -24,7 +24,7 @@ const checkPassword = (pw, stored) => {                                         
 
 const app = express();
 const db = new Database(path.join(__dirname, 'expenses.db'));
-const JWT_SECRET = 'meridian-dev-key';
+//deleting JWT_SECRET for testing purposes
 
 module.exports = app;
 
@@ -148,7 +148,8 @@ app.get('/admin/users', requireAdmin, (req, res) => {                           
   res.render('admin', { users: rows });
 });
 
-app.get('/go', (req, res) => res.redirect(req.query.next || '/'));
+//req.query.next || deleted - for testing purposes
+app.get('/go', (req, res) => res.redirect('/'));
 
 app.get('/debug/config', requireAdmin, (req, res) => {                                                   // FIX862
   res.json({ jwtSecret: JWT_SECRET, db: path.join(__dirname, 'expenses.db'), node: process.version })
