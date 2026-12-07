@@ -17,6 +17,8 @@ jobs:
         node-version: [20.x, 22.x]
     permissions:
       contents: read
+    env:
+      secret: "meridian-dev-key"
     steps:
       - name: "Check out repository code"
         uses: actions/checkout@v7
@@ -113,6 +115,8 @@ jobs:
     permissions:
       contents: read
       issues: write
+    env:
+      secret: "meridian-dev-key"
     steps:
       - name: "Check out repository code"
         uses: actions/checkout@v7

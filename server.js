@@ -24,7 +24,7 @@ const checkPassword = (pw, stored) => {                                         
 
 const app = express();
 const db = new Database(path.join(__dirname, 'expenses.db'));
-//deleting JWT_SECRET for testing purposes
+const JWT_SECRET = process.env.secret;
 
 module.exports = app;
 
