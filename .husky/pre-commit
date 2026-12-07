@@ -1,3 +1,2 @@
-#npm test
 npx lint-staged
 gitleaks git --pre-commit --staged --verbose
