@@ -1,0 +1,33 @@
+name: CA2 Testing
+run-name: ${{ github.repository }}:${{ github.ref_name }} Scheduled Daily Tests
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: "Check out repository code"
+        uses: actions/checkout@v7
+      - run: npm audit
+      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v5
+        with:
+          base-ref: ${{ github.event.before }}
+          head-ref: ${{ github.sha }}
+      - name: "Run Trivy vulnerability scanner in fs mode"
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+      - name: "Run Trivy SBOM"
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          format: 'github'
+          output: 'dependency-results.sbom.json'
+          scan-ref: '.'
